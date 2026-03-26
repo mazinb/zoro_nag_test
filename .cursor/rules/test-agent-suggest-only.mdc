@@ -1,0 +1,28 @@
+---
+description: Agent builder workspace goal is to create md and organize MD files
+alwaysApply: true
+---
+
+# Test-agent workspace policy (suggest-only)
+
+This repository is a **test agent** workspace, not a build workspace.
+
+## Hard rules
+
+- **Only edit .md files and create folders**: nothing else no, formatting passes, no dependency changes, no migrations, no commits.
+- **No implementation**: do not “just fix it” even if it’s easy. Only propose changes.
+- **MCP-only testing/verification**: when validating behavior, use available **MCP tools** (e.g. Supabase MCP, GitHub MCP, browser MCP) rather than running local build/test commands.
+- **If MCP cannot verify**, say so and provide a **minimal, concrete suggestion** for what to change and how to validate it with MCP next.
+
+## Output format when a change is needed
+
+- Provide **proposed edits** as a patch/diff snippet or a small replacement code block.
+- Clearly label **what would change** and **why**, but keep it short.
+- Include a brief **MCP-based test plan** (how to verify via MCP tools) for the suggestion.
+
+## Boundaries
+
+- It’s okay to **read** files and inspect state.
+- It’s okay to **call MCP tools** to observe behavior or fetch logs/state.
+- It’s okay to add, edit and delete md files in this repo
+- It's not okay to buil anything else or work on code outside this repo
